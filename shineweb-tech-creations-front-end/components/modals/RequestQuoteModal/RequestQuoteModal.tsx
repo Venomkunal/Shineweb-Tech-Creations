@@ -135,6 +135,9 @@ export default function RequestQuoteModal({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (loading) return;
+
     setError("");
 
     if (!form.service) {
@@ -142,34 +145,59 @@ export default function RequestQuoteModal({
       return;
     }
 
+    if (form.name.trim().length < 2) {
+      setError("Please enter your full name.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    if (!/^[+0-9().\s-]{7,30}$/.test(form.phone.trim())) {
+      setError("Please enter a valid phone number.");
+      return;
+    }
+
+    if (form.details.trim().length < 10) {
+      setError("Please describe your project in at least 10 characters.");
+      return;
+    }
+
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+
+    if (!apiUrl) {
+      setError("Quotation service is currently unavailable.");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-
-      if (!apiUrl) {
-        throw new Error(
-          "Quote submission is not configured yet. Please try again later.",
-        );
-      }
-
-      const response = await fetch(`${apiUrl.replace(/\/$/, "")}/api/quotes`, {
+      const response = await fetch(`${apiUrl}/api/quotes`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
         body: JSON.stringify({
-          ...form,
-          source: "Shineweb Tech Creations Website",
+          name: form.name.trim(),
+          email: form.email.trim().toLowerCase(),
+          phone: form.phone.trim(),
+          company: form.company.trim(),
+          service: form.service,
+          budget: form.budget,
+          timeline: form.timeline,
+          details: form.details.trim(),
         }),
       });
 
-      if (!response.ok) {
-        const result = await response.json().catch(() => null);
+      const result = await response.json().catch(() => null);
 
+      if (!response.ok || !result?.success) {
         throw new Error(
-          result?.message ||
-            "We couldn't submit your request. Please try again.",
+          result?.message || "Unable to submit your quotation request.",
         );
       }
 

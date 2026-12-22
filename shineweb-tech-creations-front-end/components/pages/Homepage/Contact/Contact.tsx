@@ -1,6 +1,7 @@
+
 "use client";
 
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import Link from "next/link";
 import {
   ArrowDownRight,
@@ -15,6 +16,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+
 import styles from "./Contact.module.css";
 
 const enquiryTypes = [
@@ -27,46 +29,93 @@ const enquiryTypes = [
   "Other Enquiry",
 ];
 
-export default function Contact() {
-  const [status, setStatus] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+interface EnquiryResponse {
+  success: boolean;
+  message?: string;
+  data?: unknown;
+}
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+export default function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (isSubmitting) return;
+
     const form = event.currentTarget;
+
     if (!form.reportValidity()) return;
 
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const phone = String(data.get("phone") || "").trim();
-    const service = String(data.get("service") || "");
-    const message = String(data.get("message") || "").trim();
+    const formData = new FormData(form);
 
-    const subject = encodeURIComponent(`Website Enquiry — ${service}`);
+    const payload = {
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "")
+        .trim()
+        .toLowerCase(),
+      phone: String(formData.get("phone") ?? "").trim(),
+      company: String(formData.get("company") ?? "").trim(),
+      service: String(formData.get("service") ?? "").trim(),
+      budget: String(formData.get("budget") ?? "").trim(),
+      message: String(formData.get("message") ?? "").trim(),
+      source: "contact",
+    };
 
-    const body = encodeURIComponent(
-      `Name: ${name}\n` +
-        `Email: ${email}\n` +
-        `Phone: ${phone || "Not provided"}\n` +
-        `Service: ${service}\n\n` +
-        `Project details:\n${message}`,
-    );
+    if (
+      payload.name.length < 2 ||
+      !/^\S+@\S+\.\S+$/.test(payload.email) ||
+      !payload.service ||
+      payload.message.length < 10
+    ) {
+      setError("Please provide valid contact details and project information.");
+      return;
+    }
+
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+
+    if (!apiUrl) {
+      setError("The enquiry service is not configured. Please try again later.");
+      return;
+    }
 
     setIsSubmitting(true);
-    setStatus("Opening your email application…");
+    setError("");
+    setSubmitted(false);
 
-    window.location.href =
-      `mailto:kunalsarma@shinewebtechcreations.in` +
-      `?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch(`${apiUrl}/api/enquiries`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
 
-    window.setTimeout(() => {
-      setIsSubmitting(false);
-      setStatus(
-        "If your email application did not open, email us directly at kunalsarma@shinewebtechcreations.in",
+      const result = (await response.json().catch(() => null)) as
+        | EnquiryResponse
+        | null;
+
+      if (!response.ok || !result?.success) {
+        throw new Error(
+          result?.message || "Unable to submit your enquiry. Please try again."
+        );
+      }
+
+      setSubmitted(true);
+      form.reset();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
       );
-    }, 1200);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -79,7 +128,6 @@ export default function Contact() {
       <div className={styles.gridPattern} aria-hidden="true" />
 
       <div className={styles.container}>
-        {/* Section heading */}
         <div className={styles.heading}>
           <div className={styles.eyebrow}>
             <span className={styles.eyebrowIcon}>
@@ -97,13 +145,12 @@ export default function Contact() {
 
           <p className={styles.subtitle}>
             From business technology and IT infrastructure to websites,
-            software, and cybersecurity, we help you find the right solution for
-            your business.
+            software, and cybersecurity, we help you find the right solution
+            for your business.
           </p>
         </div>
 
         <div className={styles.layout}>
-          {/* Left: Contact information */}
           <aside className={styles.info}>
             <div className={styles.infoHeader}>
               <span className={styles.infoLabel}>
@@ -131,12 +178,14 @@ export default function Contact() {
                 <span className={styles.contactIcon}>
                   <Mail size={19} />
                 </span>
+
                 <span className={styles.contactText}>
                   <span className={styles.contactLabel}>EMAIL US</span>
                   <span className={styles.contactValue}>
                     kunalsarma@shinewebtechcreations.in
                   </span>
                 </span>
+
                 <ArrowUpRight size={17} className={styles.linkArrow} />
               </a>
 
@@ -144,12 +193,14 @@ export default function Contact() {
                 <span className={styles.contactIcon}>
                   <MapPin size={19} />
                 </span>
+
                 <span className={styles.contactText}>
                   <span className={styles.contactLabel}>OUR LOCATION</span>
                   <span className={styles.contactValue}>
                     Guwahati, Assam, India
                   </span>
                 </span>
+
                 <Globe2 size={17} className={styles.linkArrow} />
               </div>
             </div>
@@ -158,6 +209,7 @@ export default function Contact() {
               <span className={styles.responseIcon}>
                 <Clock3 size={19} />
               </span>
+
               <div>
                 <strong>Every project starts with clarity.</strong>
                 <p>
@@ -169,7 +221,9 @@ export default function Contact() {
 
             <div className={styles.trustNote}>
               <ShieldCheck size={17} />
-              <span>Your project enquiry stays between you and our team.</span>
+              <span>
+                Your project enquiry stays between you and our team.
+              </span>
             </div>
 
             <div className={styles.infoBottom}>
@@ -178,13 +232,12 @@ export default function Contact() {
             </div>
           </aside>
 
-          {/* Right: Enquiry form */}
           <div className={styles.formPanel}>
             <div className={styles.formTop}>
               <div>
                 <span className={styles.formEyebrow}>PROJECT ENQUIRY</span>
                 <h3>Tell us about your project</h3>
-                <p>Fill in the details below to prepare your enquiry.</p>
+                <p>Fill in the details below to submit your enquiry.</p>
               </div>
 
               <div className={styles.formBadge}>
@@ -192,50 +245,87 @@ export default function Contact() {
               </div>
             </div>
 
-            <form className={styles.form} onSubmit={handleSubmit}>
-              <div className={styles.fieldRow}>
-                <div className={styles.field}>
-                  <label htmlFor="contact-name">
-                    Full name <span>*</span>
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    placeholder="Your full name"
-                    autoComplete="name"
-                    maxLength={100}
-                    required
-                  />
-                </div>
+            {submitted ? (
+              <div className={styles.successPanel} role="status">
+                <CheckCircle2 size={42} />
+                <h3>Enquiry submitted successfully!</h3>
+                <p>
+                  Thank you for contacting Shineweb Tech Creations. Your
+                  enquiry has been received by our team.
+                </p>
 
-                <div className={styles.field}>
-                  <label htmlFor="contact-email">
-                    Work email <span>*</span>
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    placeholder="you@company.com"
-                    autoComplete="email"
-                    maxLength={254}
-                    required
-                  />
-                </div>
+                <button
+                  type="button"
+                  className={styles.submitButton}
+                  onClick={() => setSubmitted(false)}
+                >
+                  <span>Submit another enquiry</span>
+                  <ArrowRight size={19} />
+                </button>
               </div>
+            ) : (
+              <form
+                className={styles.form}
+                onSubmit={handleSubmit}
+                noValidate
+              >
+                <div className={styles.fieldRow}>
+                  <div className={styles.field}>
+                    <label htmlFor="contact-name">
+                      Full name <span>*</span>
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      placeholder="Your full name"
+                      autoComplete="name"
+                      minLength={2}
+                      maxLength={100}
+                      required
+                    />
+                  </div>
 
-              <div className={styles.fieldRow}>
-                <div className={styles.field}>
-                  <label htmlFor="contact-phone">Phone number</label>
-                  <input
-                    id="contact-phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="+91 XXXXX XXXXX"
-                    autoComplete="tel"
-                    maxLength={30}
-                  />
+                  <div className={styles.field}>
+                    <label htmlFor="contact-email">
+                      Work email <span>*</span>
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      placeholder="you@company.com"
+                      autoComplete="email"
+                      maxLength={254}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.fieldRow}>
+                  <div className={styles.field}>
+                    <label htmlFor="contact-phone">Phone number</label>
+                    <input
+                      id="contact-phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="+91 XXXXX XXXXX"
+                      autoComplete="tel"
+                      maxLength={30}
+                    />
+                  </div>
+
+                  <div className={styles.field}>
+                    <label htmlFor="contact-company">Company name</label>
+                    <input
+                      id="contact-company"
+                      name="company"
+                      type="text"
+                      placeholder="Your company name"
+                      autoComplete="organization"
+                      maxLength={150}
+                    />
+                  </div>
                 </div>
 
                 <div className={styles.field}>
@@ -258,49 +348,71 @@ export default function Contact() {
                     ))}
                   </select>
                 </div>
-              </div>
 
-              <div className={styles.field}>
-                <label htmlFor="contact-message">
-                  Project details <span>*</span>
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  placeholder="Tell us what you need, your goals, project scope, or any specific requirements..."
-                  rows={5}
-                  maxLength={5000}
-                  required
-                />
-                <span className={styles.fieldHint}>
-                  A little detail helps us understand your requirements.
-                </span>
-              </div>
+                <div className={styles.field}>
+                  <label htmlFor="contact-budget">Estimated budget</label>
+                  <select id="contact-budget" name="budget" defaultValue="">
+                    <option value="">Select your budget (optional)</option>
+                    <option value="Below ₹25,000">Below ₹25,000</option>
+                    <option value="₹25,000 - ₹50,000">
+                      ₹25,000 - ₹50,000
+                    </option>
+                    <option value="₹50,000 - ₹1,00,000">
+                      ₹50,000 - ₹1,00,000
+                    </option>
+                    <option value="₹1,00,000 - ₹5,00,000">
+                      ₹1,00,000 - ₹5,00,000
+                    </option>
+                    <option value="Above ₹5,00,000">Above ₹5,00,000</option>
+                    <option value="Not decided">Not decided</option>
+                  </select>
+                </div>
 
-              <button
-                className={styles.submitButton}
-                type="submit"
-                disabled={isSubmitting}
-              >
-                <span>
-                  {isSubmitting
-                    ? "Preparing enquiry..."
-                    : "Let's discuss your project"}
-                </span>
-                <ArrowRight size={19} />
-              </button>
+                <div className={styles.field}>
+                  <label htmlFor="contact-message">
+                    Project details <span>*</span>
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    placeholder="Tell us what you need, your goals, project scope, or any specific requirements..."
+                    rows={5}
+                    minLength={10}
+                    maxLength={5000}
+                    required
+                  />
+                  <span className={styles.fieldHint}>
+                    A little detail helps us understand your requirements.
+                  </span>
+                </div>
 
-              <p className={styles.formFootnote}>
-                <CheckCircle2 size={15} />
-                No commitment required. Just a conversation about your project.
-              </p>
+                {error && (
+                  <p className={styles.formError} role="alert">
+                    {error}
+                  </p>
+                )}
 
-              {status && (
-                <p className={styles.statusMessage} role="status">
-                  {status}
+                <button
+                  className={styles.submitButton}
+                  type="submit"
+                  disabled={isSubmitting}
+                >
+                  <span>
+                    {isSubmitting
+                      ? "Submitting enquiry..."
+                      : "Let's discuss your project"}
+                  </span>
+
+                  <ArrowRight size={19} />
+                </button>
+
+                <p className={styles.formFootnote}>
+                  <CheckCircle2 size={15} />
+                  No commitment required. Just a conversation about your
+                  project.
                 </p>
-              )}
-            </form>
+              </form>
+            )}
 
             <div className={styles.formFooter}>
               <span>HAVE A QUICK QUESTION?</span>
@@ -312,7 +424,6 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Bottom CTA */}
         <div className={styles.bottomCta}>
           <div className={styles.bottomCtaText}>
             <span className={styles.bottomCtaDot} />
