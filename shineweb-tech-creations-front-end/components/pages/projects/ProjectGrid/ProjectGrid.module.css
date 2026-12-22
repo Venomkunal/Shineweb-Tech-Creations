@@ -1,0 +1,175 @@
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 9px;
+  background: #0c1929;
+  transition: .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(49,202,255,.55);
+  box-shadow: 0 15px 40px rgba(0,160,255,.08);
+}
+
+.imageWrapper {
+  position: relative;
+  height: 225px;
+  overflow: hidden;
+  background: #14243a;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.06);
+}
+
+.imageFallback {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #35caff;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  background: linear-gradient(135deg, #10253c, #07111f);
+}
+
+.number {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 7px 10px;
+  color: white;
+  background: rgba(4,15,28,.8);
+  font-size: 12px;
+}
+
+.featured {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  padding: 7px 10px;
+  background: #30caff;
+  color: #06111f;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.content {
+  padding: 24px;
+}
+
+.category {
+  color: #36caff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.content h3 {
+  margin: 13px 0 10px;
+  color: #fff;
+  font-size: 21px;
+}
+
+.description {
+  min-height: 72px;
+  color: #91a5b9;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0;
+}
+
+.tags span {
+  padding: 6px 9px;
+  color: #9aadc0;
+  background: #14253a;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.explore,
+.liveLink {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.explore {
+  color: #35caff;
+}
+
+.explore span {
+  margin-left: 7px;
+}
+
+.liveLink {
+  color: #91a5b9;
+}
+
+.state {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #91a5b9;
+}
+
+.state h3 {
+  color: white;
+}
+
+.loader {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #263b50;
+  border-top-color: #35caff;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

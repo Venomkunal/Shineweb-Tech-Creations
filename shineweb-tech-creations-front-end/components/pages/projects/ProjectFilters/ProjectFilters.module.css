@@ -1,0 +1,36 @@
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 35px 0;
+}
+
+.filter {
+  padding: 11px 17px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 4px;
+  background: #0c1929;
+  color: #9aadc0;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.filter:hover,
+.active {
+  color: #39caff;
+  border-color: #39caff;
+  background: rgba(39,202,255,.08);
+}
+
+@media (max-width: 600px) {
+  .filters {
+    gap: 8px;
+  }
+
+  .filter {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}

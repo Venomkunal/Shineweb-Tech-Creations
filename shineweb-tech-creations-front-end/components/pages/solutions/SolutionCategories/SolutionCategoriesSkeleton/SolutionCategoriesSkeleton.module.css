@@ -1,0 +1,367 @@
+.section {
+  padding: 100px 24px;
+  overflow: hidden;
+  background: #050b18;
+  color: #f1f5f9;
+}
+
+.container {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.7fr);
+  align-items: end;
+  gap: 55px;
+  margin-bottom: 75px;
+}
+
+.headingContent,
+.headingDescription,
+.contactText {
+  min-width: 0;
+}
+
+.line,
+.icon,
+.number,
+.tag,
+.arrow,
+.contactButton,
+.capabilityIcon {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #15253a;
+}
+
+.line::after,
+.icon::after,
+.number::after,
+.tag::after,
+.arrow::after,
+.contactButton::after,
+.capabilityIcon::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(148, 190, 220, 0.09) 45%,
+    rgba(148, 190, 220, 0.15) 50%,
+    transparent 80%
+  );
+  content: "";
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.eyebrow {
+  width: 190px;
+  height: 12px;
+  margin-bottom: 24px;
+}
+
+.title {
+  width: 90%;
+  height: 43px;
+  margin-bottom: 12px;
+}
+
+.titleShort {
+  width: 65%;
+  height: 43px;
+}
+
+.description {
+  width: 100%;
+  height: 11px;
+  margin-bottom: 12px;
+}
+
+.descriptionShort {
+  width: 65%;
+  height: 11px;
+}
+
+.sectionHeading {
+  margin-bottom: 27px;
+}
+
+.label {
+  width: 150px;
+  height: 10px;
+  margin-bottom: 14px;
+}
+
+.subheading {
+  width: min(390px, 90%);
+  height: 25px;
+}
+
+.industryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.industryCard {
+  display: flex;
+  min-width: 0;
+  min-height: 325px;
+  flex-direction: column;
+  padding: 25px;
+  border: 1px solid #1d2b40;
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    rgba(15, 30, 50, 0.96),
+    rgba(8, 17, 31, 0.98)
+  );
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.icon {
+  width: 53px;
+  height: 53px;
+  border: 1px solid rgba(34, 211, 238, 0.1);
+  border-radius: 13px;
+}
+
+.number {
+  width: 25px;
+  height: 12px;
+}
+
+.cardTitle {
+  width: 75%;
+  height: 20px;
+  margin-bottom: 20px;
+}
+
+.cardText {
+  width: 100%;
+  height: 10px;
+  margin-bottom: 11px;
+}
+
+.cardTextShort {
+  width: 65%;
+  height: 10px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 22px;
+  margin-bottom: 22px;
+}
+
+.tag {
+  width: 95px;
+  height: 27px;
+  border: 1px solid #26374e;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid #1d2b40;
+}
+
+.link {
+  width: 120px;
+  height: 11px;
+}
+
+.arrow {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.contactStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 22px;
+  padding: 23px 25px;
+  border: 1px solid #1d2b40;
+  border-radius: 12px;
+  background: rgba(12, 26, 44, 0.65);
+}
+
+.contactTitle {
+  width: 240px;
+  height: 14px;
+  margin-bottom: 10px;
+}
+
+.contactDescription {
+  width: 280px;
+  max-width: 100%;
+  height: 11px;
+}
+
+.contactButton {
+  width: 200px;
+  height: 43px;
+  flex-shrink: 0;
+  border: 1px solid #26374e;
+}
+
+.capabilitiesSection {
+  margin-top: 105px;
+  padding-top: 65px;
+  border-top: 1px solid #1c2b41;
+}
+
+.capabilitiesHeading {
+  margin-bottom: 32px;
+}
+
+.capabilitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.capabilityCard {
+  display: flex;
+  min-width: 0;
+  min-height: 255px;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid #1d2b40;
+  border-radius: 12px;
+  background: rgba(10, 22, 39, 0.8);
+}
+
+.capabilityIcon {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 22px;
+  border: 1px solid #26374e;
+  border-radius: 11px;
+}
+
+.capabilityTitle {
+  width: 90%;
+  height: 15px;
+  margin-bottom: 22px;
+}
+
+.capabilityFooter {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #1d2b40;
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 1050px) {
+  .heading {
+    gap: 30px;
+  }
+
+  .industryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .capabilitiesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 75px 20px;
+  }
+
+  .heading {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 55px;
+  }
+
+  .contactStrip {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .capabilitiesSection {
+    margin-top: 75px;
+    padding-top: 50px;
+  }
+}
+
+@media (max-width: 520px) {
+  .section {
+    padding: 60px 17px;
+  }
+
+  .title,
+  .titleShort {
+    height: 30px;
+  }
+
+  .industryGrid,
+  .capabilitiesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .industryCard {
+    min-height: 310px;
+    padding: 23px;
+  }
+
+  .contactButton {
+    width: 100%;
+  }
+
+  .contactStrip {
+    padding: 21px;
+  }
+
+  .capabilityCard {
+    min-height: 235px;
+  }
+
+  .capabilitiesSection {
+    margin-top: 65px;
+    padding-top: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line::after,
+  .icon::after,
+  .number::after,
+  .tag::after,
+  .arrow::after,
+  .contactButton::after,
+  .capabilityIcon::after {
+    animation: none;
+  }
+}

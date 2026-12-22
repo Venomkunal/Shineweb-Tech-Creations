@@ -1,0 +1,32 @@
+
+.cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #eaf5ff;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.cart:hover {
+  color: #39c9e8;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  background: #16c5df;
+  color: #04131d;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}

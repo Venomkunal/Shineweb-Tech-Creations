@@ -1,0 +1,57 @@
+
+.section {
+  padding: 90px 20px;
+  background:
+    radial-gradient(ellipse at center, rgba(0,170,255,.15), transparent 65%),
+    #081525;
+  border: 1px solid rgba(255,255,255,.06);
+  text-align: center;
+}
+
+.content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: #35caff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.content h2 {
+  margin: 20px 0;
+  color: white;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.2;
+}
+
+.content h2 span {
+  color: #35caff;
+}
+
+.content p {
+  max-width: 570px;
+  margin: 0 auto 30px;
+  color: #98aabd;
+  line-height: 1.9;
+}
+
+.button {
+  display: inline-flex;
+  gap: 20px;
+  padding: 15px 25px;
+  border-radius: 4px;
+  background: #35caff;
+  color: #06111f;
+  font-weight: 800;
+  font-size: 13px;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
